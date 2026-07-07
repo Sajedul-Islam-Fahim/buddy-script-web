@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# React Router uses BrowserRouter (clean URLs like /login, /feed) — Netlify
+# serves static files with no server-side routing, so without this, a
+# refresh or direct link to a deep route would 404. This routes every
+# path to index.html and lets React Router take over client-side.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
