@@ -1,0 +1,222 @@
+/* ────────────────────────────────────────────────────────────────
+   Small additions on top of the client-provided design system
+   (assets/css/{bootstrap.min,common,main,responsive}.css).
+   Only things that template has no equivalent for.
+   ──────────────────────────────────────────────────────────────── */
+
+/* Reset native button chrome where the template's CSS targets <a>/<span>
+   (used for real actions the static template only mocked with <a href="#0">
+   — e.g. Delete Post, Log Out) */
+.count-btn,
+button._feed_timeline_dropdown_link,
+button._nav_dropdown_link {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  width: 100%;
+  text-align: left;
+}
+.count-btn {
+  display: inline;
+}
+
+/* Inline field validation messages */
+.field-error-msg {
+  display: block;
+  color: #ed4c78;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* Public/private visibility select on the create-post box */
+.visibility-select {
+  border: 1px solid #e1e5e8;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: #666;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* Image preview in the create-post box */
+.image-preview-wrap {
+  position: relative;
+  margin: 0 24px 16px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.image-preview {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+}
+.remove-image-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Post image attachment inside the timeline card */
+.post-attachment-img {
+  display: block;
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* Create-post error text */
+.create-post-error {
+  color: #ed4c78;
+  font-size: 13px;
+  padding: 0 24px 12px;
+}
+
+/* Feed loading skeleton */
+.feed-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.skeleton-card {
+  background: #fff;
+  border-radius: 6px;
+  padding: 24px;
+}
+.skeleton-header,
+.skeleton-body {
+  border-radius: 6px;
+  background: linear-gradient(90deg, #eef0f2 25%, #e4e6e9 37%, #eef0f2 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+.skeleton-header {
+  width: 40%;
+  height: 16px;
+  margin-bottom: 16px;
+}
+.skeleton-body {
+  width: 100%;
+  height: 14px;
+  margin-bottom: 8px;
+}
+.skeleton-body.short {
+  width: 60%;
+}
+@keyframes shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+/* Infinite-scroll spinner */
+.scroll-sentinel {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+.spinner {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid #e1e5e8;
+  border-top-color: #377dff;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.end-of-feed {
+  color: #90949c;
+  font-size: 13px;
+}
+.empty-feed {
+  background: #fff;
+  border-radius: 6px;
+  padding: 40px 24px;
+  text-align: center;
+  color: #666;
+}
+
+/* Likers modal (no direct template equivalent — matches its palette/typography) */
+.likers-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.likers-modal {
+  background: #fff;
+  border-radius: 6px;
+  width: 90%;
+  max-width: 360px;
+  max-height: 70vh;
+  overflow-y: auto;
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.15);
+}
+.likers-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e1e5e8;
+}
+.likers-modal-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #112032;
+  margin: 0;
+}
+.likers-modal-close {
+  font-size: 20px;
+  line-height: 1;
+  color: #666;
+}
+.likers-modal-empty {
+  padding: 24px 20px;
+  color: #666;
+  font-size: 14px;
+}
+.likers-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+}
+.likers-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  font-size: 14px;
+  color: #112032;
+}
+.likers-list-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
